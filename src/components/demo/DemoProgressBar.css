@@ -1,0 +1,102 @@
+.demo-workflow-bar {
+  width: 100%;
+  padding: 0.75rem 0;
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+}
+
+.workflow-track {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+  gap: 1rem;
+}
+
+.workflow-step {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  position: relative;
+  flex: 1;
+}
+
+.step-marker {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #e2e8f0;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+}
+
+.workflow-step.completed .step-marker {
+  background: #10b981;
+  color: white;
+}
+
+.workflow-step.current .step-marker {
+  background: white;
+  color: #2563eb;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+}
+
+.step-label-container {
+  display: flex;
+  flex-direction: column;
+}
+
+.step-name {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #64748b;
+  white-space: nowrap;
+}
+
+.workflow-step.current .step-name,
+.workflow-step.completed .step-name {
+  color: #1e293b;
+}
+
+.step-desc {
+  font-size: 0.7rem;
+  color: #2563eb;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.step-line {
+  position: absolute;
+  top: 50%;
+  left: calc(100% - 0.5rem);
+  width: calc(100% - 2rem);
+  height: 2px;
+  background: #e2e8f0;
+  transform: translateY(-50%);
+  z-index: -1;
+}
+
+.line-fill {
+  height: 100%;
+  background: #10b981;
+  width: 0%;
+}
+
+.check-mark {
+  font-size: 0.9rem;
+}
+
+@media (max-width: 1024px) {
+  .step-desc {
+    display: none;
+  }
+}
